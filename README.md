@@ -1,45 +1,39 @@
-# Cross-tissue Transcriptomic Integration in Cirrhotic Cardiomyopathy (CCM)
+# Cross-Tissue Comparative Transcriptomics in Cirrhotic Cardiomyopathy
 
-This repository contains the analysis scripts, software environment records, and intermediate summary tables supporting the manuscript:
+This repository contains the analysis scripts, software environment records, intermediate summary tables, and figures supporting the manuscript:
 
-**"Cross-tissue transcriptomic integration identifies liver–heart fibrotic programs and candidate MSC-EV miRNAs in cirrhotic cardiomyopathy"** (Version 4.0)
+**"Cross-tissue comparative transcriptomics identifies candidate liver–heart fibrotic axes and MSC-EV miRNAs in cirrhotic cardiomyopathy"**
 
-## 1. Public Datasets (NCBI GEO)
+## 1. Study Design and Evidence Architecture
 
-All original transcriptomic datasets analyzed in this study are publicly available from the NCBI Gene Expression Omnibus (GEO). Raw sequencing matrices are not redistributed here; download the deposited files from GEO and place them under `./data/` (or `./data/GSE166178/` for the 10x single-cell matrices).
+Public transcriptomic datasets from NCBI GEO are organized into three comparative evidence tiers rather than combined in a single cross-species statistical model:
 
-| Tier | GEO Accession | Species / Tissue | Expected GEO Input File(s) | Corresponding Script |
-| :--- | :--- | :--- | :--- | :--- |
-| Tier B | GSE183882 | Mouse liver (BDL days 7 and 28 vs. sham) | `GSE183882_normalized_counts_mouse_deseq2.txt.gz` | `scripts/01_GSE183882_BDL_bulk_limma.R` |
-| Tier B | GSE166178 | Mouse liver non-parenchymal cells (BDL vs. control) | 6 raw 10x matrices (`GSM5065204_CON1`–`GSM5065215_BDL3`) + per-cell QC table (`GSE166178_all_samples_QC.csv`; 300–4,000 genes, <20% MT) | `scripts/initial_sc_analysis.py`, `scripts/macrophage_subcluster.py`, `scripts/run_pydeseq2.py` |
-| Tier B | GSE136103 | Human cirrhotic vs. healthy liver (sorted fractions) | Donor-level lineage-restricted pseudobulk count matrices (CD45+ MPs; CD45− endothelia and mesenchyme) | `scripts/run_edgeR_pseudobulk_v0.3.R` |
-| Tier A | GSE277073 | Mouse cardiac fibroblasts (CCl4 vs. control) | `GSE277073_All_samples_fpkm.csv.gz` | `scripts/public_cross_tissue_analysis_v1.py` |
-| Tier A | GSE304630 | Mouse whole heart (MASLD-HFpEF & regression) | `GSE304630_All_HTSeq_Counts.txt.gz` | `scripts/public_cross_tissue_analysis_v1.py` |
-| Tier C | GSE296110 | Human bone marrow & Wharton's jelly MSC / MSC-EV | `GSE296110_Count_matrix.xlsx` (sheet `1.RawCounts`) | `scripts/public_cross_tissue_analysis_v1.py` |
-| Tier C | GSE229889 | Rat MSC-EV | `GSE229889_differential_expression.txt.gz` | `scripts/public_cross_tissue_analysis_v1.py` |
-| Tier C | GSE305310 (GSM9168570) | Human placental MSC-EV | `GSM9168570_featureCounts.txt.gz` | `scripts/public_cross_tissue_analysis_v1.py` |
+- **Tier B (Hepatic source programs):**
+  - `GSE183882`: Mouse bile duct ligation (BDL) liver bulk RNA-seq (days 7 and 28 vs. sham, *n* = 4/group; `limma-trend`).
+  - `GSE166178`: Mouse BDL liver non-parenchymal cell scRNA-seq (*n* = 3/group; animal-level `PyDESeq2` pseudobulk).
+  - `GSE136103`: Human healthy vs. cirrhotic liver scRNA-seq sorted fractions (donor-level `edgeR` quasi-likelihood models).
+- **Tier A (Exploratory direct cardiac comparators — nominal evidence only, *n* = 3/group):**
+  - `GSE277073`: Mouse $\text{CCl}_4$-associated cardiac fibroblast bulk RNA-seq.
+  - `GSE304630`: Mouse MASLD-HFpEF progression and regression whole-heart bulk RNA-seq.
+- **Tier C (MSC-EV miRNA cargo prioritization):**
+  - `GSE296110`: Human bone marrow and Wharton's jelly MSC and MSC-EV small-RNA-seq (*n* = 2 libraries/condition).
+  - `GSE229889`: Rat MSC-EV small-RNA-seq reference.
+  - `GSE305310` (`GSM9168570`): Human placental MSC-EV small-RNA-seq reference.
 
-## 2. Software Environment
+## 2. Repository Layout
 
-- **R (mouse bulk RNA-seq, GSE183882):** R v4.5.0 (`limma` v3.62.2)
-- **R (human donor-level pseudobulk, GSE136103):** R v4.5.2 (`edgeR` v4.8.2, `limma` v3.66.0); full session output archived in `env/sessionInfo_R.txt`
-- **Python (scRNA-seq, direct cardiac bulk, and MSC-EV analyses):** Python v3.12.16 (`pandas` v3.1.2, `NumPy` v2.5.5, `SciPy` v1.18.1, `matplotlib` v3.11.2, `seaborn` v0.13.2, `PyDESeq2` v0.7.0, `scikit-learn` v1.9.1, `umap-learn` v0.6.0, `python-igraph` / `igraph` v1.0.0, `leidenalg` v0.12.0); full dependency list archived in `env/requirements.txt`
+- `scripts/`: Analysis scripts for BDL bulk RNA-seq (`01_GSE183882_BDL_bulk_limma.R`), donor-aware human pseudobulk (`run_edgeR_pseudobulk_v0.3.R`), cross-tissue module/cargo analyses (`public_cross_tissue_analysis_v1.py`), single-cell lineage annotation (`initial_sc_analysis.py`), and macrophage subclustering (`macrophage_subcluster.py`).
+- `env/`: R session information (`sessionInfo_R.txt`) and Python environment specification (`requirements.txt` for conda environment `ccm_env`).
+- `results/`: Intermediate statistical tables and summary outputs.
+- `figures/`: Manuscript figures (`Figure_1.png` to `Figure_5.png`).
+- `CITATION.cff`: Citation metadata for the archived repository release.
 
-## 3. Execution Order and Reproducibility
+## 3. Software Environments
 
-1. `scripts/01_GSE183882_BDL_bulk_limma.R` — Mouse BDL liver bulk `limma-trend` (`robust = TRUE`) analysis (reproduces Table 2).
-2. `scripts/initial_sc_analysis.py` — Broad lineage annotation (`TruncatedSVD`, `UMAP`, cosine kNN, `Leiden` resolution = 0.6) and animal-level raw-count pseudobulk aggregation (reproduces Supplementary Table S1 & S2B).
-3. `scripts/run_pydeseq2.py` — Animal-level `PyDESeq2` differential expression across macrophage, endothelial, and mesenchymal compartments (`refit_cooks = True`, cumulative count ≥ 10; reproduces Table 3).
-4. `scripts/macrophage_subcluster.py` — Exploratory macrophage subclustering (`TruncatedSVD` 30 components, *k*-means *k* = 12, `UMAP`) and state-level marker expression (reproduces Figure 2).
-5. `scripts/run_edgeR_pseudobulk_v0.3.R` — Donor-aware human cirrhotic liver `edgeR` quasi-likelihood modeling (`filterByExpr`, TMM normalization, `estimateDisp(robust = TRUE)`, `glmQLFit(robust = TRUE)`, `glmQLFTest`; reproduces Figure 3 and Table 4 human entries).
-6. `scripts/public_cross_tissue_analysis_v1.py` — Direct cardiac module/gene Welch *t*-tests and MSC-EV miRNA cargo enrichment ranking (reproduces Figures 4–5 and Tables 4–5).
+- **R:** v4.5.0 (`limma` v3.62.2 for `GSE183882`) and v4.5.2 (`edgeR` v4.8.2, `limma` v3.66.0 for `GSE136103`).
+- **Python:** v3.12.16 (conda environment `ccm_env`) with `pandas` v2.2.3, `NumPy` v2.3.5, `SciPy` v1.17.0, `matplotlib` v3.10.8, `seaborn` v0.13.2, `PyDESeq2` v0.7.0, `scikit-learn` v1.9.1, `umap-learn` v0.6.0, `python-igraph` v1.0.0, and `leidenalg` v0.12.0.
 
-### Fixed Random Seeds
-- `scripts/initial_sc_analysis.py`: `TruncatedSVD(random_state=1)`, `UMAP(random_state=1, n_jobs=1)`, and `leidenalg.find_partition(..., seed=1)`.
-- `scripts/macrophage_subcluster.py`: `TruncatedSVD(random_state=2)`, `KMeans(n_clusters=12, n_init=10, random_state=2)`, and `UMAP(random_state=2, n_jobs=1)`.
+## 4. Archive and Citation
 
-Intermediate summary tables supporting all manuscript tables (Tables 1–5 and Supplementary Tables S1–S2B) are archived in `results/`.
-
-## 4. License and Archival DOI
-
-This repository is released under the MIT License (see `LICENSE`). A permanent archival snapshot is deposited on Zenodo (DOI: `10.5281/zenodo.24913350`, https://doi.org/10.5281/zenodo.24913350).
+- **GitHub:** https://github.com/qwedsa111/CCM-cross-tissue-transcriptomics
+- **Zenodo Archive:** https://doi.org/10.5281/zenodo.24913350 (`10.5281/zenodo.24913350`)
