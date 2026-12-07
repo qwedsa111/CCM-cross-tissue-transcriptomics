@@ -1,0 +1,9 @@
+﻿Accession,Tissue or cell source,Assay,Biological design,Analytical role,Evidence tier
+GSE183882 [3],Mouse liver,Bulk RNA-seq,BDL days 7 and 28 vs. sham (n = 4/group),Hepatic disease program and temporal replication,Tier B
+GSE166178 [4],Mouse liver non-parenchymal cells,scRNA-seq,Control (n = 3) vs. BDL (n = 3),Cell-state mapping and animal-level pseudobulk,Tier B
+GSE136103 [5],Human liver,scRNA-seq (sorted fractions),Healthy (n = 5) vs. cirrhotic (n = 5) donors,Human cirrhosis cell-state validation,Tier B
+GSE277073 [6],Mouse cardiac fibroblasts,Bulk RNA-seq,Control (n = 3) vs. CCl4 (n = 3),Direct cardiac fibroblast response to liver injury,Tier A
+GSE304630 [7],Mouse whole heart,Bulk RNA-seq,Six groups (five in four contrasts; n = 3/group),Liver–heart dysfunction and regression context,Tier A
+GSE296110 [8],Human MSC and MSC-EV,Small-RNA-seq,8 EV and 8 parental MSC libraries (n = 2/condition),EV cargo enrichment ranking,Tier C
+GSE229889 [9],Rat MSC-EV,Small-RNA-seq,3 pretreated and 3 untreated EV libraries,Cross-species EV detection support,Tier C
+GSE305310 (GSM9168570) [10],Human placental MSC-EV,Small-RNA-seq,One processed EV library,Independent human EV detection support,Tier C

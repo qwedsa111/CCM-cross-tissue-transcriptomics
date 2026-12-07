@@ -1,0 +1,22 @@
+﻿Broad cell lineage,Gene,log2FC (BDL vs. control),Nominal P value,BH FDR
+Macrophage,Spp1,+3.54,1.70 × 10−8,1.17 × 10−6
+Macrophage,Trem2,+3.32,1.23 × 10−8,8.75 × 10−7
+Macrophage,Lgals3,+1.71,2.42 × 10−4,0.00388
+Macrophage,Ccl2,+0.80,0.223,0.458
+Macrophage,Col1a1,+2.34,0.00798,0.054
+Macrophage,Pdgfb,−1.29,6.19 × 10−4,0.00825
+Macrophage,Postn,−2.94,0.00173,0.018
+Endothelial,Spp1,+0.20,0.676,0.894
+Endothelial,Trem2,+3.29,0.00893,0.120
+Endothelial,Lgals3,+1.76,0.050,0.303
+Endothelial,Ccl2,−1.20,NA,NA
+Endothelial,Col1a1,+1.90,0.022,0.203
+Endothelial,Pdgfb,+0.20,0.666,0.890
+Endothelial,Postn,−0.70,0.520,0.821
+Mesenchymal,Spp1,−0.57,0.424,0.999
+Mesenchymal,Trem2,−0.64,0.538,0.999
+Mesenchymal,Lgals3,+0.74,0.128,0.999
+Mesenchymal,Ccl2,+4.21,0.045,0.902
+Mesenchymal,Col1a1,+2.01,0.00127,0.145
+Mesenchymal,Pdgfb,−0.94,0.611,NA
+Mesenchymal,Postn,+0.69,0.422,0.999

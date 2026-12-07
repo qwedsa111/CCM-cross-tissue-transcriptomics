@@ -1,0 +1,7 @@
+﻿Module name (pipeline key),Gene count,Mouse gene symbols (harmonized case-insensitively)
+Extracellular matrix (fibrotic_ECM),11,"Col1a1, Col1a2, Col3a1, Col5a1, Col6a1, Col6a2, Col6a3, Fn1, Postn, Ctgf, Serpine1"
+TGF-β signaling (TGF_beta),9,"Tgfb1, Tgfb2, Tgfbr1, Tgfbr2, Smad2, Smad3, Smad4, Serpine1, Ctgf"
+SPP1-associated macrophage (SPP1_macrophage),10,"Spp1, Trem2, Lgals3, C1qa, C1qb, C1qc, Cd68, Adgre1, Itgax, Ccl2"
+Endothelial adhesion (endothelial_adhesion),9,"Vcam1, Icam1, Sele, Selp, Vwf, Kdr, Emcn, Pecam1, Eng"
+Perivascular stromal (perivascular_stromal),8,"Pdgfb, Pdgfrb, Rgs5, Acta2, Col4a1, Col4a2, Mcam, Cspg4"
+TNFSF12 axis (TNFSF12_axis),6,"Tnfsf12, Tnfrsf12a, Nfkb1, Rela, Il6, Ccl2"
