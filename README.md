@@ -23,7 +23,7 @@ All original transcriptomic datasets analyzed in this study are publicly availab
 
 - **R (mouse bulk RNA-seq, GSE183882):** R v4.5.0 (`limma` v3.62.2)
 - **R (human donor-level pseudobulk, GSE136103):** R v4.5.2 (`edgeR` v4.8.2, `limma` v3.66.0); full session output archived in `env/sessionInfo_R.txt`
-- **Python (scRNA-seq, direct cardiac bulk, and MSC-EV analyses):** Python v3.12.16 (`pandas` v2.2.3, `NumPy` v2.3.5, `SciPy` v1.17.0, `matplotlib` v3.10.8, `seaborn` v0.13.2, `PyDESeq2`, `scikit-learn`, `umap-learn`, `python-igraph`, `leidenalg`); full dependency list archived in `env/requirements.txt`
+- **Python (scRNA-seq, direct cardiac bulk, and MSC-EV analyses):** Python v3.12.16 (`pandas` v3.1.2, `NumPy` v2.5.5, `SciPy` v1.18.1, `matplotlib` v3.11.2, `seaborn` v0.13.2, `PyDESeq2` v0.7.0, `scikit-learn` v1.9.1, `umap-learn` v0.6.0, `python-igraph` / `igraph` v1.0.0, `leidenalg` v0.12.0); full dependency list archived in `env/requirements.txt`
 
 ## 3. Execution Order and Reproducibility
 
@@ -42,4 +42,4 @@ Intermediate summary tables supporting all manuscript tables (Tables 1–5 and S
 
 ## 4. License and Archival DOI
 
-This repository is released under the MIT License (see `LICENSE`). A permanent archival snapshot is deposited on Zenodo (DOI: `[to be inserted upon release]`).
+This repository is released under the MIT License (see `LICENSE`). A permanent archival snapshot is deposited on Zenodo (DOI: `10.5281/zenodo.24913350`, https://doi.org/10.5281/zenodo.24913350).
