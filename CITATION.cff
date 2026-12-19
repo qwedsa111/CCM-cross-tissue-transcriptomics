@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite it using the metadata below.
+title: Cross-tissue comparative transcriptomics identifies candidate liver-heart fibrotic axes and MSC-EV miRNAs relevant to cirrhotic cardiomyopathy
+version: 1.2.0
+date-released: 2026-12-19
+authors:
+  - family-names: Chen
+    given-names: Tiantian
+  - family-names: Yi
+    given-names: Huimin
+  - family-names: Sui
+    given-names: Xin
+repository-code: https://github.com/qwedsa111/CCM-cross-tissue-transcriptomics
+doi: 10.5281/zenodo.24913350

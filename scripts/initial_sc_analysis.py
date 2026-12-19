@@ -31,9 +31,9 @@ name_to_idx={g:i for i,g in enumerate(gene_names)}
 
 marker_sets={
     'Macrophage':['Lst1','Csf1r','Adgre1','Cd68','Lgals3','Clec4f','Timd4','Fcgr3','Ly6c2','Spp1','Trem2','Mertk','Lpl'],
-    'Endothelial':['Kdr','Esam','Pecam1','Vwf','Klf2','Emcn','Stab2','Lyve1','Egfl7','Tek','Kdr'],
+    'Endothelial':['Kdr','Esam','Pecam1','Vwf','Klf2','Emcn','Stab2','Lyve1','Egfl7','Tek'],
     'Mesenchymal':['Col1a1','Col3a1','Col1a2','Dcn','Lum','Col6a1','Col6a2','Des','Rgs5','Acta2','Tagln','Pdgfrb'],
-    'Cholangiocyte':['Krt19','Krt8','Krt18','Krt7','Sox9','Epcam','Krt18','Krt23'],
+    'Cholangiocyte':['Krt19','Krt8','Krt18','Krt7','Sox9','Epcam','Krt23'],
     'Hepatocyte':['Alb','Apoa1','Ttr','Cyp2e1','Cyp3a11','Cyp2f2','Fabp1','Apoa2'],
     'T_cell':['Cd3d','Cd3e','Trbc2','Lck','Il7r','Ccr7','Nkg7','Cd8a','Cd4'],
     'B_cell':['Cd79a','Ms4a1','Cd74','H2-Ab1','Cd37','Cd79b','Cd19','Mzb1'],
